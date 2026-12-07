@@ -9,53 +9,53 @@ const { selectedQuery, pendingQuery, unit, tab, status, loading, places, locatio
 
 const heroBackground = computed(() => {
 
-    const condition =
-        current.value?.condition?.text?.toLowerCase() || '';
+  const condition =
+    current.value?.condition?.text?.toLowerCase() || '';
 
-    let image;
+  let image;
 
-    if (
-        condition.includes('rain') ||
-        condition.includes('drizzle') ||
-        condition.includes('thunder') ||
-        condition.includes('shower')
-    ) {
-        image = '/images/rainy.jpg';
+  if (
+    condition.includes('rain') ||
+    condition.includes('drizzle') ||
+    condition.includes('thunder') ||
+    condition.includes('shower')
+  ) {
+    image = `${import.meta.env.BASE_URL}images/rainy.jpg`;
 
-    } else if (
-        condition.includes('sunny') ||
-        condition.includes('clear') 
-    ) {
-        image = '/images/sunny.jpg';
-    
-    } else if (
-        condition.includes('cloudy') ||
-        condition.includes('overcast') 
-    ) {
-        image = '/images/cloudy.jpg';
-    }
+  } else if (
+    condition.includes('sunny') ||
+    condition.includes('clear')
+  ) {
+    image = `${import.meta.env.BASE_URL}images/sunny.jpg`;
 
-    if (!image) {
-        return {};
-    }
+  } else if (
+    condition.includes('cloudy') ||
+    condition.includes('overcast')
+  ) {
+    image = `${import.meta.env.BASE_URL}images/cloudy.jpg`;
+  }
 
-    return {
-        backgroundImage: `
+  if (!image) {
+    return {};
+  }
+
+  return {
+    backgroundImage: `
             linear-gradient(
                 90deg,
                 rgba(0, 0, 0, 0.55),
                 rgba(0, 0, 0, 0.15)
             ),
-            url('${image}')
+             url('${image}')
         `
-    };
+  };
 });
 
 const tabs = [['today', 'Today'], ['hourly', 'Hourly'], ['daily', '3 Day Forecast']];
 const today = computed(() => daily.value[0]);
 const metrics = computed(() => current.value ? [
-  ['Wind speed', current.value.wind_mph, 'mph', 'At your location'], ['Humidity', current.value.humidity, '% ', current.value.humidity >= 70 ? 'High humidity' : 'Relative humidity'], 
-  ['UV index', current.value.uv, '', current.value.uv < 3 ? 'Low exposure' : current.value.uv < 6 ? 'Moderate exposure' : 'High exposure'], 
+  ['Wind speed', current.value.wind_mph, 'mph', 'At your location'], ['Humidity', current.value.humidity, '% ', current.value.humidity >= 70 ? 'High humidity' : 'Relative humidity'],
+  ['UV index', current.value.uv, '', current.value.uv < 3 ? 'Low exposure' : current.value.uv < 6 ? 'Moderate exposure' : 'High exposure'],
   ['Rain today', today.value?.day.totalprecip_in, 'in', 'Daily total']] : []);
 const minutes = s => { const m = s?.match(/(\d+):(\d+)\s*(AM|PM)/i); return m ? (Number(m[1]) % 12 + (m[3].toUpperCase() === 'PM' ? 12 : 0)) * 60 + Number(m[2]) : null; };
 
@@ -86,7 +86,8 @@ onMounted(() => select(places.value[0]?.q || 'Raleigh'));
 
 <template>
   <main>
-    <header><h1><b>Megan's Weather App</b></h1>
+    <header>
+      <h1><b>Megan's Weather App</b></h1>
       <SearchInput ref="search" @selection-start="cancel" @place-data="accept" />
     </header>
     <div class="heading">
